@@ -278,7 +278,7 @@ Los resultados más confiables son **Simpson 1/3 ($2666.1292\text{ Mm}^3$)** y *
 
 ## Prompts utilizados
 
-| N° | Pregunta e inciso | Herramienta y modelo | Prompt (textual) | Qué se usó de la respuesta | Cómo lo verifiqué |
+| N° | Pregunta e inciso | Herramienta y modelo | Prompt | Qué se usó de la respuesta | Cómo lo verifiqué |
 | :---: | :---: | :--- | :--- | :--- | :--- |
 | 1 | P1.1 – P1.4 | Gemini | *"¿Cómo puedo programar una tabla de diferencias divididas de orden 4 en Python usando solo listas y ciclos for anidados sin librerías externas, y cómo evaluar la fórmula regresiva de Newton?"* | La lógica de índices `tabla[i+1][j-1] - tabla[i][j-1]` y el ciclo multiplicativo para evaluar el polinomio desde el extremo superior. | Contrasté el valor obtenido ($82.9100\text{ mm}$) usando `np.polyfit` y `np.polyval`, y comprobé a mano las diferencias de orden 1 y 2. |
 | 2 | P2.1 – P2.4 | Gemini | *"¿Cómo planteo la matriz de Vandermonde de 4x4 en Python para un polinomio cúbico y cómo convierto una fracción de días (2.4419) a fecha y hora exacta?"* | La construcción de potencias decrecientes para Vandermonde y la función auxiliar con `math.floor` para transformar decimales de día a horas y minutos. | Resolví el sistema con `np.linalg.solve` para validar los coeficientes y verifiqué que Lagrange diera el mismo caudal en $t=2.5$ ($5758.8619\text{ m}^3/\text{s}$). |
